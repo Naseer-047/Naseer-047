@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="74" viewBox="0 0 880 74" role="img" aria-labelledby="t d">
+  <title id="t">About — Naseer Pasha</title>
+  <desc id="d">Frontend developer exploring software systems, open source, and creative engineering.</desc>
+  <style>
+    
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
+    .section-kicker { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 500; fill: #8B949E; letter-spacing: 0.04em; }
+    .card { fill: #0D1117; stroke: #30363D; stroke-width: 1; }
+    .surface { fill: #161B22; }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes drawStroke {
+      from { stroke-dashoffset: var(--len, 100); }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes growX {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .in { animation: fadeIn 500ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .rise { animation: riseIn 550ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  
+    
+  </style>
+  
+    <!-- Subtle animated top divider line -->
+    <line x1="0" y1="8" x2="880" y2="8" stroke="#30363D" stroke-width="1"
+      style="--len:880; stroke-dasharray:880; animation: drawStroke 700ms cubic-bezier(0.16,1,0.3,1) 60ms both;"/>
+
+    <g class="in" style="animation-delay:180ms">
+      <text x="0" y="38" class="sans" font-size="14" font-weight="600" fill="#E6EDF3">Naseer Pasha</text>
+      <text x="0" y="59" class="sans" font-size="12.5" fill="#8B949E">Frontend developer exploring software systems, open source, and creative engineering.</text>
+    </g>
+  
+</svg>

@@ -1,0 +1,19 @@
+{
+  "name": "naseer-047-engineering-overview",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Automated, theme-aware, animated GitHub profile engineering dashboard for Naseer-047",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "fetch": "node scripts/fetch-github-data.mjs",
+    "generate": "node scripts/generate-dashboard.mjs",
+    "readme": "node scripts/generate-readme.mjs",
+    "validate": "node scripts/validate-output.mjs",
+    "build": "node scripts/generate-dashboard.mjs && node scripts/generate-readme.mjs && node scripts/validate-output.mjs",
+    "sync": "node scripts/fetch-github-data.mjs && node scripts/generate-dashboard.mjs && node scripts/generate-readme.mjs && node scripts/validate-output.mjs",
+    "test": "node --test tests/dashboard.test.mjs"
+  }
+}

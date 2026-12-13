@@ -1,0 +1,49 @@
+name: Update Engineering Overview Dashboard
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-engineering-dashboard
+  cancel-in-progress: false
+
+jobs:
+  sync-dashboard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch verified GitHub data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: Naseer-047
+        run: npm run fetch
+
+      - name: Generate SVG dashboard assets and README
+        run: npm run build
+
+      - name: Run automated validation tests
+        run: npm test
+
+      - name: Commit updated dashboard assets if changed
+        run: |
+          if [ -z "$(git status --porcelain data/github-snapshot.json assets/generated README.md)" ]; then
+            echo "No dashboard changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/github-snapshot.json assets/generated README.md
+          git commit -m "chore(dashboard): sync GitHub engineering overview data"
+          git push
