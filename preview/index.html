@@ -3,169 +3,128 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Developer Index — GitHub Profile Preview (Naseer-047)</title>
+  <title>THE QUIET HAUNT — GitHub Profile Preview (Naseer-047)</title>
   <style>
     :root {
-      --bg: #ffffff;
-      --surface: #f7f8fa;
-      --border: #dde1e6;
-      --text: #17191c;
-      --muted: #6b7280;
-      --accent: #2563eb;
+      --outer-bg: #08080a;
+      --canvas-bg: #000000;
+      --border: #242321;
+      --text: #f8f5f0;
+      --muted: #8a8680;
+      --accent: #ff3035;
     }
-    body.dark {
-      --bg: #0d1117;
-      --surface: #161b22;
-      --border: #30363d;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --accent: #58a6ff;
+    body.light {
+      --outer-bg: #ebe6de;
+      --canvas-bg: #f8f5f0;
+      --border: #ddd8cf;
+      --text: #111111;
+      --muted: #5a5650;
+      --accent: #ff3035;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       padding: 28px 16px 56px;
-      background: var(--surface);
+      background: var(--outer-bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Helvetica, Arial, sans-serif;
+      font-family: "Helvetica Neue", Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.5;
     }
     .toolbar {
-      max-width: 928px;
+      max-width: 880px;
       margin: 0 auto 14px;
       padding: 8px 14px;
-      background: var(--bg);
+      background: var(--canvas-bg);
       border: 1px solid var(--border);
-      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      font-size: 12px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
     }
-    .toolbar .meta {
-      color: var(--muted);
-      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-    }
-    .btn-group {
-      display: flex;
-      gap: 6px;
-    }
+    .toolbar .meta { color: var(--muted); }
+    .btn-group { display: flex; gap: 8px; }
     button {
       cursor: pointer;
       padding: 5px 11px;
-      border-radius: 6px;
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: transparent;
       color: var(--text);
-      font-size: 12px;
-      font-weight: 500;
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
     }
     button.active {
       border-color: var(--accent);
       color: var(--accent);
     }
-    .readme-frame {
-      max-width: 928px;
+    .readme-surface {
+      max-width: 880px;
       margin: 0 auto;
-      padding: 24px;
-      background: var(--bg);
+      background: var(--canvas-bg);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
+      overflow: hidden;
     }
-    .readme-frame a {
+    .readme-surface a {
+      display: block;
       text-decoration: none;
     }
-    .full-img {
+    .readme-surface img {
       display: block;
       width: 100%;
       height: auto;
     }
-    .work-section {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .work-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .work-grid img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-    .about-links {
-      margin-top: -12px;
-      font-size: 13px;
+    .footer-links {
+      padding: 4px 24px 24px;
+      background: var(--canvas-bg);
+      font-size: 12px;
+      letter-spacing: 0.04em;
       color: var(--muted);
     }
-    .about-links a {
+    .footer-links a {
+      display: inline;
       color: var(--text);
-      font-weight: 500;
     }
-    .about-links a:hover {
+    .footer-links a:hover {
       color: var(--accent);
-      text-decoration: underline;
-    }
-    @media (max-width: 640px) {
-      .readme-frame { padding: 14px; }
-      .work-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <div class="toolbar">
-    <div class="meta">Naseer-047 / README.md · Developer Index Preview</div>
+    <div class="meta">THE QUIET HAUNT · Naseer-047 / README.md</div>
     <div class="btn-group">
-      <button id="btn-light" type="button" class="active">Light</button>
-      <button id="btn-dark" type="button">Dark</button>
-      <button id="btn-replay" type="button">Replay Motion</button>
+      <button id="btn-dark" type="button" class="active">Dark</button>
+      <button id="btn-light" type="button">Light</button>
+      <button id="btn-replay" type="button">Replay</button>
     </div>
   </div>
 
-  <main class="readme-frame">
-    <!-- 01. Open Source -->
+  <main class="readme-surface">
     <a href="https://github.com/svgdotjs/svg.js/pull/1345" target="_blank" rel="noopener">
-      <img class="full-img" data-panel="open-source.svg" alt="Open Source — svgdotjs/svg.js #1345" />
+      <img data-panel="open-source.svg" alt="Open Source — svgdotjs/svg.js #1345" />
     </a>
-
-    <!-- 02. Overview -->
-    <img class="full-img" data-panel="overview-stats.svg" alt="Overview" />
-
-    <!-- 03. Activity -->
-    <img class="full-img" data-panel="activity-panel.svg" alt="Activity" />
-
-    <!-- 04. Selected Work -->
-    <div class="work-section">
-      <img class="full-img" data-panel="selected-work-header.svg" alt="Selected Work" />
-      <div class="work-grid">
-        <a href="https://github.com/Naseer-047/termin" target="_blank" rel="noopener">
-          <img data-panel="work-1.svg" alt="termin" />
-        </a>
-        <a href="https://github.com/Naseer-047/low-code-website-builder" target="_blank" rel="noopener">
-          <img data-panel="work-2.svg" alt="low-code-website-builder" />
-        </a>
-        <a href="https://github.com/Naseer-047/Jee-Journey-tracker-" target="_blank" rel="noopener">
-          <img data-panel="work-3.svg" alt="Jee-Journey-tracker-" />
-        </a>
-        <a href="https://github.com/Naseer-047/MyStudyOs" target="_blank" rel="noopener">
-          <img data-panel="work-4.svg" alt="MyStudyOs" />
-        </a>
-      </div>
-    </div>
-
-    <!-- 05. Languages -->
-    <img class="full-img" data-panel="languages-panel.svg" alt="Languages" />
-
-    <!-- 06. About -->
-    <img class="full-img" data-panel="about-footer.svg" alt="About — Naseer Pasha" />
-    <div class="about-links">
+    <img data-panel="overview-stats.svg" alt="Overview" />
+    <img data-panel="activity-panel.svg" alt="Activity" />
+    <img data-panel="selected-work-header.svg" alt="Selected Work" />
+    <a href="https://naseerpasha.me" target="_blank" rel="noopener">
+      <img data-panel="work-1.svg" alt="01 — Fellow" />
+    </a>
+    <a href="https://github.com/Naseer-047/low-code-website-builder" target="_blank" rel="noopener">
+      <img data-panel="work-2.svg" alt="02 — low-code-website-builder" />
+    </a>
+    <a href="https://github.com/Naseer-047/Jee-Journey-tracker-" target="_blank" rel="noopener">
+      <img data-panel="work-3.svg" alt="03 — Jee-Journey-tracker-" />
+    </a>
+    <a href="https://github.com/Naseer-047/MyStudyOs" target="_blank" rel="noopener">
+      <img data-panel="work-4.svg" alt="04 — MyStudyOs" />
+    </a>
+    <img data-panel="languages-panel.svg" alt="Languages" />
+    <img data-panel="about-footer.svg" alt="Closing Signature — Naseer Pasha" />
+    <div class="footer-links">
       <a href="https://naseerpasha.me" target="_blank" rel="noopener">Portfolio ↗</a>
       &nbsp;&nbsp;·&nbsp;&nbsp;
       <a href="https://linkedin.com/in/naseer-pasha" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -176,13 +135,13 @@
 
   <script>
     const params = new URLSearchParams(window.location.search);
-    let currentTheme = params.get('theme') === 'dark' ? 'dark' : 'light';
+    let currentTheme = params.get('theme') === 'light' ? 'light' : 'dark';
     const btnLight = document.getElementById('btn-light');
     const btnDark = document.getElementById('btn-dark');
     const btnReplay = document.getElementById('btn-replay');
 
     function render(cacheBust = '') {
-      document.body.className = currentTheme === 'dark' ? 'dark' : '';
+      document.body.className = currentTheme === 'light' ? 'light' : '';
       btnLight.classList.toggle('active', currentTheme === 'light');
       btnDark.classList.toggle('active', currentTheme === 'dark');
       document.querySelectorAll('img[data-panel]').forEach((img) => {

@@ -2109,16 +2109,16 @@
   ],
   "selectedProjects": [
     {
-      "name": "termin",
-      "fullName": "Naseer-047/termin",
-      "problem": "Terminal CLI that renders local or remote photographs into ASCII art with custom palettes.",
-      "focus": "CLI Architecture · Sharp Image Pipeline",
+      "name": "Fellow",
+      "fullName": "Naseer-047/Fellow",
+      "problem": "Assistive blind training app designed for accessible, audio-guided learning.",
+      "focus": "Accessibility · Assistive Tech",
       "language": "TypeScript",
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-09-26T15:23:20Z",
-      "updatedAt": "2026-09-26T15:30:34Z",
-      "url": "https://github.com/Naseer-047/termin",
+      "pushedAt": null,
+      "updatedAt": null,
+      "url": "https://naseerpasha.me",
       "homepage": null
     },
     {

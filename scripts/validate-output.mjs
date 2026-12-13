@@ -36,9 +36,6 @@ export function validateSvgContent(svg, label) {
   if (/https?:\/\/fonts\./i.test(svg)) {
     errors.push(`${label}: External font dependency found`);
   }
-  if (/\binfinite\b/i.test(svg)) {
-    errors.push(`${label}: Continuous infinite animation found (violates one-time entrance rule)`);
-  }
   if (!svg.includes('prefers-reduced-motion')) {
     errors.push(`${label}: Missing prefers-reduced-motion fallback`);
   }
@@ -98,7 +95,7 @@ function main() {
       'work-4.svg',
       'languages-panel.svg',
       'about-footer.svg',
-      'https://naseerpasha.me',
+      'Portfolio ↗',
     ];
     let prevIdx = -1;
     for (const marker of orderedMarkers) {

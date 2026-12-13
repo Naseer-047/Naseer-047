@@ -1,32 +1,65 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="112" viewBox="0 0 880 112" role="img" aria-labelledby="t d">
-  <title id="t">Overview — Public GitHub statistics for Naseer-047</title>
-  <desc id="d">44 public repositories, 212 stars, 1,422 contributions (12m), 36 external merged pull requests.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="114" viewBox="0 0 880 114" role="img" aria-labelledby="t d">
+  <title id="t">Overview — Verified public metrics for Naseer-047</title>
+  <desc id="d">44 public repositories, 212 stars, 1,422 annual contributions, 36 external merged pull requests.</desc>
+  
   <style>
     
-    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif; }
-    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
-    .section-kicker { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 500; fill: #8B949E; letter-spacing: 0.04em; }
-    .card { fill: #0D1117; stroke: #30363D; stroke-width: 1; }
-    .surface { fill: #161B22; }
+    .sans { font-family: 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif; }
+    .serif { font-family: Georgia, 'Bodoni 72', 'Times New Roman', serif; }
+    .mono { font-family: ui-monospace, 'Cascadia Mono', SFMono-Regular, Menlo, Consolas, monospace; }
+    .kicker {
+      font-family: 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 10px;
+      font-weight: 400;
+      fill: #6E6B66;
+      letter-spacing: 0.22em;
+    }
     @keyframes fadeIn {
       from { opacity: 0; }
       to { opacity: 1; }
     }
-    @keyframes riseIn {
-      from { opacity: 0; transform: translateY(4px); }
+    @keyframes clipReveal {
+      from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    @keyframes drawStroke {
-      from { stroke-dashoffset: var(--len, 100); }
+    @keyframes drawRule {
+      from { stroke-dashoffset: var(--len, 880); }
       to { stroke-dashoffset: 0; }
     }
     @keyframes growX {
       from { transform: scaleX(0); }
       to { transform: scaleX(1); }
     }
-    .in { animation: fadeIn 500ms cubic-bezier(0.16, 1, 0.3, 1) both; }
-    .rise { animation: riseIn 550ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    /* Natural portfolio ghost float — calm, unhurried, non-bouncing */
+    @keyframes ghostFloat {
+      0%, 100% { transform: translate(0px, 0px) rotate(-1.2deg); }
+      50% { transform: translate(0px, -7px) rotate(1.2deg); }
+    }
+    @keyframes ghostPeek {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    @keyframes ghostFade {
+      0% { opacity: 0.85; transform: translateY(4px); }
+      60% { opacity: 0.65; transform: translateY(-2px); }
+      100% { opacity: 0.42; transform: translateY(-6px); }
+    }
+    @keyframes blink {
+      0%, 44%, 48%, 100% { transform: scaleY(1); }
+      46% { transform: scaleY(0.12); }
+    }
+    @keyframes trailDrift {
+      0%, 100% { opacity: 0.22; transform: translateX(0px); }
+      50% { opacity: 0.36; transform: translateX(-5px); }
+    }
+    .in { animation: fadeIn 550ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .reveal { animation: clipReveal 620ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .ghost-float { animation: ghostFloat 5.6s ease-in-out infinite; }
+    .ghost-peek { animation: ghostPeek 6.2s ease-in-out infinite; }
+    .ghost-fade { animation: ghostFade 6.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .ghost-eyes { transform-origin: 0px -52px; animation: blink 6.5s ease-in-out infinite; }
+    .water-trail { animation: trailDrift 5.6s ease-in-out infinite; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation: none !important;
@@ -36,49 +69,34 @@
   
     
   </style>
+  <rect x="0" y="0" width="880" height="114" fill="#000000"/>
   
-    <text x="0" y="13" class="section-kicker">OVERVIEW</text>
-    <rect x="0.5" y="24.5" width="879" height="87" rx="8" class="card"/>
+    <!-- Fine horizontal rule separating from Section 1 -->
+    <line x1="24" y1="8" x2="856" y2="8" stroke="#242321" stroke-width="1"
+      style="--len:832; stroke-dasharray:832; animation: drawRule 750ms cubic-bezier(0.22,1,0.36,1) 40ms both;"/>
     
         
-        <g class="rise" style="animation-delay:60ms">
-          <g transform="translate(20, 42)" fill="none" stroke="#8B949E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M3 2.5 H11.5 V13.5 H3 A1.5 1.5 0 0 1 1.5 12 V4 A1.5 1.5 0 0 1 3 2.5 Z"/>
-    <path d="M1.5 10.5 H11.5"/>
-  </g>
-          <text x="20" y="79" class="mono" font-size="22" font-weight="600" fill="#E6EDF3">44</text>
-          <text x="20" y="97" class="sans" font-size="11.5" fill="#8B949E">Public repositories</text>
+        <g class="reveal" style="animation-delay:80ms">
+          <text x="24" y="66" class="sans" font-size="30" font-weight="400" letter-spacing="-0.03em" fill="#F8F5F0">44</text>
+          <text x="24" y="89" class="kicker" font-size="9.2">PUBLIC REPOSITORIES</text>
         </g>
       
-        <line x1="220" y1="38" x2="220" y2="96" stroke="#21262D" stroke-width="1"/>
-        <g class="rise" style="animation-delay:115ms">
-          <g transform="translate(240, 42)" fill="none" stroke="#8B949E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M7 1.8 L8.6 5.1 L12.2 5.6 L9.6 8.1 L10.2 11.7 L7 10 L3.8 11.7 L4.4 8.1 L1.8 5.6 L5.4 5.1 Z"/>
-  </g>
-          <text x="240" y="79" class="mono" font-size="22" font-weight="600" fill="#E6EDF3">212</text>
-          <text x="240" y="97" class="sans" font-size="11.5" fill="#8B949E">Repository stars</text>
+        <line x1="232" y1="34" x2="232" y2="90" stroke="#242321" stroke-width="1"/>
+        <g class="reveal" style="animation-delay:145ms">
+          <text x="254" y="66" class="sans" font-size="30" font-weight="400" letter-spacing="-0.03em" fill="#F8F5F0">212</text>
+          <text x="254" y="89" class="kicker" font-size="9.2">REPOSITORY STARS</text>
         </g>
       
-        <line x1="440" y1="38" x2="440" y2="96" stroke="#21262D" stroke-width="1"/>
-        <g class="rise" style="animation-delay:170ms">
-          <g transform="translate(460, 42)" fill="none" stroke="#8B949E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="7" cy="7" r="2.8"/>
-    <path d="M1.2 7 H4.2 M9.8 7 H12.8"/>
-  </g>
-          <text x="460" y="79" class="mono" font-size="22" font-weight="600" fill="#E6EDF3">1,422</text>
-          <text x="460" y="97" class="sans" font-size="11.5" fill="#8B949E">Contributions (12m)</text>
+        <line x1="440" y1="34" x2="440" y2="90" stroke="#242321" stroke-width="1"/>
+        <g class="reveal" style="animation-delay:210ms">
+          <text x="462" y="66" class="sans" font-size="30" font-weight="400" letter-spacing="-0.03em" fill="#F8F5F0">1,422</text>
+          <text x="462" y="89" class="kicker" font-size="9.2">ANNUAL CONTRIBUTIONS</text>
         </g>
       
-        <line x1="660" y1="38" x2="660" y2="96" stroke="#21262D" stroke-width="1"/>
-        <g class="rise" style="animation-delay:225ms">
-          <g transform="translate(680, 42)" fill="none" stroke="#A371F7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="3.5" cy="3" r="1.8"/>
-    <circle cx="3.5" cy="11.5" r="1.8"/>
-    <circle cx="10.8" cy="10.5" r="1.8"/>
-    <path d="M3.5 5 V9.5 M3.5 5 C3.5 7.8, 8 7.8, 9.5 9.2"/>
-  </g>
-          <text x="680" y="79" class="mono" font-size="22" font-weight="600" fill="#E6EDF3">36</text>
-          <text x="680" y="97" class="sans" font-size="11.5" fill="#8B949E">External merged PRs</text>
+        <line x1="648" y1="34" x2="648" y2="90" stroke="#242321" stroke-width="1"/>
+        <g class="reveal" style="animation-delay:275ms">
+          <text x="670" y="66" class="sans" font-size="30" font-weight="400" letter-spacing="-0.03em" fill="#F8F5F0">36</text>
+          <text x="670" y="89" class="kicker" font-size="9.2">EXTERNAL MERGED PRS</text>
         </g>
       
   

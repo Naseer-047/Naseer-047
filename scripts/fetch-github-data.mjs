@@ -20,12 +20,14 @@ const USERNAME = process.env.GITHUB_USERNAME || 'Naseer-047';
 const FEATURED_PR = { owner: 'svgdotjs', repo: 'svg.js', number: 1345 };
 const TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
 
-// Curated 4-project selection grounded in inspected repository contents
+// Curated 4-project selection
 const CURATED_PROJECTS = [
   {
-    name: 'termin',
-    problem: 'Terminal CLI that renders local or remote photographs into ASCII art with custom palettes.',
-    focus: 'CLI · Image Pipeline',
+    name: 'Fellow',
+    problem: 'Assistive blind training app designed for accessible, audio-guided learning.',
+    focus: 'Accessibility · Assistive Tech',
+    defaultLanguage: 'TypeScript',
+    fallbackUrl: 'https://naseerpasha.me',
   },
   {
     name: 'low-code-website-builder',
@@ -628,16 +630,31 @@ async function main() {
     const totalStars = repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
     const originalRepos = repos.filter((r) => !r.fork);
 
-    // Selected projects enriched with live repo stats
+    // Selected projects enriched with live repo stats (with curated fallback for unreleased projects)
     const selectedProjects = CURATED_PROJECTS.map((spec) => {
-      const repo = repos.find((r) => r.name === spec.name);
-      if (!repo) return null;
+      const repo = repos.find((r) => r.name.toLowerCase() === spec.name.toLowerCase());
+      if (!repo) {
+        if (!spec.fallbackUrl) return null;
+        return {
+          name: spec.name,
+          fullName: `${USERNAME}/${spec.name}`,
+          problem: spec.problem,
+          focus: spec.focus,
+          language: spec.defaultLanguage || 'TypeScript',
+          stars: 0,
+          forks: 0,
+          pushedAt: null,
+          updatedAt: null,
+          url: spec.fallbackUrl,
+          homepage: null,
+        };
+      }
       return {
         name: repo.name,
         fullName: repo.full_name,
         problem: spec.problem,
         focus: spec.focus,
-        language: repo.language || 'Unknown',
+        language: repo.language || spec.defaultLanguage || 'Unknown',
         stars: repo.stargazers_count || 0,
         forks: repo.forks_count || 0,
         pushedAt: repo.pushed_at,

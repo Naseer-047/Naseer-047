@@ -1,32 +1,71 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="74" viewBox="0 0 880 74" role="img" aria-labelledby="t d">
-  <title id="t">About — Naseer Pasha</title>
-  <desc id="d">Frontend developer exploring software systems, open source, and creative engineering.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="104" viewBox="0 0 880 104" role="img" aria-labelledby="t d">
+  <title id="t">Closing Signature — Naseer Pasha</title>
+  <desc id="d">Naseer Pasha — Frontend engineering, software systems, open source.</desc>
+  <defs>
+      <radialGradient id="ft-ghost-mat" cx="44%" cy="32%" r="64%">
+        <stop offset="0%" stop-color="#F8F5F0" stop-opacity="0.98"/>
+        <stop offset="68%" stop-color="#DCD9D2" stop-opacity="0.94"/>
+        <stop offset="100%" stop-color="#A8A6A2" stop-opacity="0.90"/>
+      </radialGradient>
+    </defs>
   <style>
     
-    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif; }
-    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
-    .section-kicker { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 500; fill: #8B949E; letter-spacing: 0.04em; }
-    .card { fill: #0D1117; stroke: #30363D; stroke-width: 1; }
-    .surface { fill: #161B22; }
+    .sans { font-family: 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif; }
+    .serif { font-family: Georgia, 'Bodoni 72', 'Times New Roman', serif; }
+    .mono { font-family: ui-monospace, 'Cascadia Mono', SFMono-Regular, Menlo, Consolas, monospace; }
+    .kicker {
+      font-family: 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 10px;
+      font-weight: 400;
+      fill: #6E6B66;
+      letter-spacing: 0.22em;
+    }
     @keyframes fadeIn {
       from { opacity: 0; }
       to { opacity: 1; }
     }
-    @keyframes riseIn {
-      from { opacity: 0; transform: translateY(4px); }
+    @keyframes clipReveal {
+      from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    @keyframes drawStroke {
-      from { stroke-dashoffset: var(--len, 100); }
+    @keyframes drawRule {
+      from { stroke-dashoffset: var(--len, 880); }
       to { stroke-dashoffset: 0; }
     }
     @keyframes growX {
       from { transform: scaleX(0); }
       to { transform: scaleX(1); }
     }
-    .in { animation: fadeIn 500ms cubic-bezier(0.16, 1, 0.3, 1) both; }
-    .rise { animation: riseIn 550ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    /* Natural portfolio ghost float — calm, unhurried, non-bouncing */
+    @keyframes ghostFloat {
+      0%, 100% { transform: translate(0px, 0px) rotate(-1.2deg); }
+      50% { transform: translate(0px, -7px) rotate(1.2deg); }
+    }
+    @keyframes ghostPeek {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    @keyframes ghostFade {
+      0% { opacity: 0.85; transform: translateY(4px); }
+      60% { opacity: 0.65; transform: translateY(-2px); }
+      100% { opacity: 0.42; transform: translateY(-6px); }
+    }
+    @keyframes blink {
+      0%, 44%, 48%, 100% { transform: scaleY(1); }
+      46% { transform: scaleY(0.12); }
+    }
+    @keyframes trailDrift {
+      0%, 100% { opacity: 0.22; transform: translateX(0px); }
+      50% { opacity: 0.36; transform: translateX(-5px); }
+    }
+    .in { animation: fadeIn 550ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .reveal { animation: clipReveal 620ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .ghost-float { animation: ghostFloat 5.6s ease-in-out infinite; }
+    .ghost-peek { animation: ghostPeek 6.2s ease-in-out infinite; }
+    .ghost-fade { animation: ghostFade 6.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .ghost-eyes { transform-origin: 0px -52px; animation: blink 6.5s ease-in-out infinite; }
+    .water-trail { animation: trailDrift 5.6s ease-in-out infinite; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation: none !important;
@@ -36,14 +75,32 @@
   
     
   </style>
+  <rect x="0" y="0" width="880" height="104" fill="#000000"/>
   
-    <!-- Subtle animated top divider line -->
-    <line x1="0" y1="8" x2="880" y2="8" stroke="#30363D" stroke-width="1"
-      style="--len:880; stroke-dasharray:880; animation: drawStroke 700ms cubic-bezier(0.16,1,0.3,1) 60ms both;"/>
+    <line x1="24" y1="12" x2="856" y2="12" stroke="#242321" stroke-width="1"
+      style="--len:832; stroke-dasharray:832; animation: drawRule 820ms cubic-bezier(0.22,1,0.36,1) 60ms both;"/>
 
     <g class="in" style="animation-delay:180ms">
-      <text x="0" y="38" class="sans" font-size="14" font-weight="600" fill="#E6EDF3">Naseer Pasha</text>
-      <text x="0" y="59" class="sans" font-size="12.5" fill="#8B949E">Frontend developer exploring software systems, open source, and creative engineering.</text>
+      <text x="24" y="54" class="sans" font-size="14" font-weight="700" letter-spacing="-0.02em" fill="#F8F5F0">NASEER PASHA</text>
+      <rect x="24" y="64" width="14" height="1.5" fill="#FF3035"/>
+      <text x="24" y="84" class="sans" font-size="11.5" fill="#A8A49D">Frontend engineering · software systems · open source</text>
     </g>
+
+    <!-- Closing ghost signature gently floating and fading -->
+    
+      <g transform="translate(822, 62)">
+        <g class="ghost-fade">
+          <g transform="scale(0.28)">
+            <path d="M -53 -48 C -51 -84 -30 -99 0 -99 C 30 -99 51 -84 53 -48 C 63 -50 76 -54 83 -47 C 89 -41 85 -27 76 -20 C 69 -15 62 -14 59 -12 C 66 16 74 52 80 82 C 74 92 60 85 48 89 C 34 94 18 85 0 92 C -18 85 -34 94 -48 89 C -60 85 -74 92 -80 82 C -74 52 -66 16 -59 -12 C -62 -14 -69 -15 -76 -20 C -85 -27 -89 -41 -83 -47 C -76 -54 -63 -50 -53 -48 Z" fill="url(#ft-ghost-mat)" stroke="#F8F5F0" stroke-opacity="0.28" stroke-width="1.6" stroke-linejoin="round"/>
+            <!-- 1:1 facial anchors from naseerpasha.me -->
+            <g class="ghost-eyes">
+              <ellipse cx="-16.5" cy="-52" rx="5.6" ry="7.4" fill="#141414"/>
+              <ellipse cx="16.5" cy="-52" rx="5.6" ry="7.4" fill="#141414"/>
+            </g>
+            <path d="M -6 -39 Q 0 -35 6 -39" fill="none" stroke="#141414" stroke-width="2.1" stroke-linecap="round" opacity="0.72"/>
+          </g>
+        </g>
+      </g>
+    
   
 </svg>

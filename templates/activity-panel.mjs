@@ -1,48 +1,46 @@
 /**
- * Section 03 — Activity
- * Full-width contribution calendar heatmap with month labels, intensity legend,
- * and an integrated compact weekly activity sparkline.
+ * Section 3 — Activity (THE QUIET HAUNT)
+ * Accurate contribution heatmap integrated directly into the main canvas (no border box),
+ * styled with the portfolio palette, with a small ghost peeking subtly over the top-right corner.
  */
 
 import {
   THEMES,
-  escapeXml,
   formatNumber,
+  renderPortfolioGhost,
   wrapSvg,
 } from './theme.mjs';
 
-function buildSparkline(values, x, y, w, h, color) {
-  if (!values || values.length < 2) return '';
-  const max = Math.max(...values, 1);
-  const stepX = w / (values.length - 1);
-  const pts = values.map((v, i) => {
-    const px = x + i * stepX;
-    const py = y + h - (v / max) * (h - 3) - 1.5;
-    return [Number(px.toFixed(1)), Number(py.toFixed(1))];
-  });
-  const d = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0]},${p[1]}`).join(' ');
-  const last = pts[pts.length - 1];
-
-  return `
-    <path d="${d}" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
-      style="--len:240; stroke-dasharray:240; animation: drawStroke 850ms cubic-bezier(0.16,1,0.3,1) 180ms both;"/>
-    <circle cx="${last[0]}" cy="${last[1]}" r="2.2" fill="${color}" class="in" style="animation-delay:820ms"/>
-  `;
-}
-
-export function renderActivityPanel(snapshot, theme = 'light') {
+export function renderActivityPanel(snapshot, theme = 'dark') {
   const t = THEMES[theme];
   const width = 880;
   const height = 216;
   const cal = snapshot.calendar;
 
-  let content = '';
+  // Small ghost peeking gently over the top-right hairline without obstructing any calendar cells
+  const peekGhost = renderPortfolioGhost({
+    id: 'act-peek',
+    cx: 822,
+    cy: 42,
+    scale: 0.25,
+    theme,
+    mode: 'peek',
+  });
+
+  const defs = `
+    ${peekGhost.defs}
+    <clipPath id="peek-clip">
+      <rect x="780" y="6" width="84" height="38"/>
+    </clipPath>
+  `;
+
+  let gridMarkup = '';
   if (cal && Array.isArray(cal.days) && cal.days.length > 0) {
-    const cellSize = 11.6;
+    const cellSize = 11.8;
     const cellGap = 3.2;
     const step = cellSize + cellGap;
-    const gridX = 48;
-    const gridY = 82;
+    const gridX = 54;
+    const gridY = 78;
 
     const firstDate = new Date(`${cal.days[0].date}T00:00:00Z`);
     const startDow = Number.isNaN(firstDate.getTime()) ? 0 : firstDate.getUTCDay();
@@ -59,7 +57,7 @@ export function renderActivityPanel(snapshot, theme = 'light') {
         const cy = gridY + dow * step;
         const level = Math.max(0, Math.min(4, Number(d.level) || 0));
         const fill = t.heatmap[level];
-        const delay = 60 + weekIdx * 12;
+        const delay = 80 + weekIdx * 13;
 
         const dt = new Date(`${d.date}T00:00:00Z`);
         if (!Number.isNaN(dt.getTime()) && dow === 0) {
@@ -67,12 +65,12 @@ export function renderActivityPanel(snapshot, theme = 'light') {
           if (m !== lastMonth && weekIdx < 52) {
             lastMonth = m;
             monthLabels.push(
-              `<text x="${cx.toFixed(1)}" y="${gridY - 9}" class="sans" font-size="10" fill="${t.textSecondary}">${months[m]}</text>`
+              `<text x="${cx.toFixed(1)}" y="${gridY - 10}" class="mono" font-size="9.5" fill="${t.textMuted}">${months[m]}</text>`
             );
           }
         }
 
-        return `<rect x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" width="${cellSize}" height="${cellSize}" rx="2.2" fill="${fill}" class="in" style="animation-delay:${delay}ms"/>`;
+        return `<rect x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" width="${cellSize}" height="${cellSize}" rx="1.8" fill="${fill}" class="in" style="animation-delay:${delay}ms"/>`;
       })
       .join('');
 
@@ -83,50 +81,45 @@ export function renderActivityPanel(snapshot, theme = 'light') {
     ]
       .map(
         (l) =>
-          `<text x="18" y="${(gridY + l.row * step + 9.2).toFixed(1)}" class="sans" font-size="10" fill="${t.textMuted}">${l.text}</text>`
+          `<text x="24" y="${(gridY + l.row * step + 9.4).toFixed(1)}" class="mono" font-size="9" fill="${t.textMuted}">${l.text}</text>`
       )
       .join('');
 
-    const spark =
-      Array.isArray(cal.weeklySparkline) && cal.weeklySparkline.length >= 2
-        ? `
-          <text x="${width - 156}" y="47" text-anchor="end" class="sans" font-size="10.5" fill="${t.textMuted}">16w trend</text>
-          ${buildSparkline(cal.weeklySparkline, width - 146, 35, 126, 18, t.sparkline)}
-        `
-        : '';
-
-    const legendX = width - 140;
-    const legendY = 191;
-    const legendSwatches = t.heatmap
+    const legendX = width - 154;
+    const legendY = 200;
+    const swatches = t.heatmap
       .map(
         (col, idx) =>
-          `<rect x="${legendX + 30 + idx * 14}" y="${legendY - 8.5}" width="10" height="10" rx="2" fill="${col}"/>`
+          `<rect x="${legendX + 34 + idx * 14}" y="${legendY - 8.5}" width="10" height="10" rx="1.8" fill="${col}"/>`
       )
       .join('');
 
-    content = `
-      <text x="18" y="47" class="mono" font-size="12" font-weight="500" fill="${t.text}">${formatNumber(cal.totalContributions)} contributions</text>
-      <text x="166" y="47" class="sans" font-size="11.5" fill="${t.textSecondary}">in the last 12 months</text>
-      ${spark}
-      <line x1="18" y1="59" x2="${width - 18}" y2="59" stroke="${t.divider}" stroke-width="1"/>
+    gridMarkup = `
+      <text x="24" y="42" class="kicker">ACTIVITY</text>
+      <text x="114" y="42" class="mono" font-size="10.5" fill="${t.textSecondary}">${formatNumber(cal.totalContributions)} contributions · ${cal.activeDays} active days</text>
       ${monthLabels.join('')}
       ${dowLabels}
       ${cells}
-      <text x="48" y="${legendY}" class="sans" font-size="10" fill="${t.textMuted}">${cal.activeDays} active days</text>
-      <text x="${legendX}" y="${legendY}" class="sans" font-size="10" fill="${t.textMuted}">Less</text>
-      ${legendSwatches}
-      <text x="${legendX + 104}" y="${legendY}" class="sans" font-size="10" fill="${t.textMuted}">More</text>
+      <text x="${legendX}" y="${legendY}" class="mono" font-size="9.2" fill="${t.textMuted}">Less</text>
+      ${swatches}
+      <text x="${legendX + 108}" y="${legendY}" class="mono" font-size="9.2" fill="${t.textMuted}">More</text>
     `;
   } else {
-    content = `
-      <text x="${width / 2}" y="120" text-anchor="middle" class="sans" font-size="12" fill="${t.textMuted}">Contribution calendar data unavailable.</text>
+    gridMarkup = `
+      <text x="24" y="42" class="kicker">ACTIVITY</text>
+      <text x="${width / 2}" y="128" text-anchor="middle" class="sans" font-size="12" fill="${t.textMuted}">Contribution calendar unavailable.</text>
     `;
   }
 
   const body = `
-    <text x="0" y="13" class="section-kicker">ACTIVITY</text>
-    <rect x="0.5" y="24.5" width="${width - 1}" height="${height - 25}" rx="8" class="card"/>
-    ${content}
+    <line x1="24" y1="8" x2="${width - 24}" y2="8" stroke="${t.rule}" stroke-width="1"
+      style="--len:${width - 48}; stroke-dasharray:${width - 48}; animation: drawRule 750ms cubic-bezier(0.22,1,0.36,1) 40ms both;"/>
+    <!-- Subtle peeking ghost resting cleanly above the calendar baseline -->
+    <g clip-path="url(#peek-clip)">
+      ${peekGhost.markup}
+    </g>
+    <line x1="792" y1="44" x2="856" y2="44" stroke="${t.ruleStrong}" stroke-width="1"/>
+    ${gridMarkup}
   `;
 
   return wrapSvg({
@@ -135,6 +128,7 @@ export function renderActivityPanel(snapshot, theme = 'light') {
     title: 'Activity — Contribution calendar for Naseer-047',
     desc: `${cal?.totalContributions ?? 'N/A'} public contributions in the last 12 months.`,
     theme,
+    defs,
     body,
   });
 }
