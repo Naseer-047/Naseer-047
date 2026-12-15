@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="104" viewBox="0 0 880 104" role="img" aria-labelledby="t d">
   <title id="t">Languages — Repository language distribution for Naseer-047</title>
-  <desc id="d">HTML 35.1%, JavaScript 35.1%, TypeScript 13.5%, CSS 13.5%, Python 2.7%</desc>
+  <desc id="d">JavaScript 42.0%, HTML 27.0%, TypeScript 21.1%, CSS 9.2%, Python 0.7%</desc>
   <defs>
     <filter id="lang-liquid" x="-2%" y="-40%" width="104%" height="180%">
       <feTurbulence type="fractalNoise" baseFrequency="0.02 0.14" numOctaves="1" seed="3" result="turb"/>
@@ -83,42 +83,42 @@
 
     <rect x="24" y="50" width="832" height="5" rx="1.5" fill="#242321"/>
     <g filter="url(#lang-liquid)">
-      <rect x="24" y="50" width="290" height="5" rx="1.5" fill="#D8CFC2"
-        style="transform-origin:24px 52.5px; animation: growX 780ms cubic-bezier(0.22,1,0.36,1) 100ms both;"/><rect x="318" y="50" width="290" height="5" rx="1.5" fill="#9E978D"
-        style="transform-origin:318px 52.5px; animation: growX 780ms cubic-bezier(0.22,1,0.36,1) 155ms both;"/><rect x="612" y="50" width="110" height="5" rx="1.5" fill="#FF3035"
-        style="transform-origin:612px 52.5px; animation: growX 780ms cubic-bezier(0.22,1,0.36,1) 210ms both;"/><rect x="726" y="50" width="110" height="5" rx="1.5" fill="#5E5A54"
-        style="transform-origin:726px 52.5px; animation: growX 780ms cubic-bezier(0.22,1,0.36,1) 265ms both;"/><rect x="840" y="50" width="16" height="5" rx="1.5" fill="#7A8C99"
-        style="transform-origin:840px 52.5px; animation: growX 780ms cubic-bezier(0.22,1,0.36,1) 320ms both;"/>
+      <rect x="24" y="50" width="347" height="5" rx="1.5" fill="#9E978D"
+        style="transform-origin:24px 52.5px; animation: growX 780ms cubic-bezier(0.22,1,0.36,1) 100ms both;"/><rect x="375" y="50" width="223" height="5" rx="1.5" fill="#D8CFC2"
+        style="transform-origin:375px 52.5px; animation: growX 780ms cubic-bezier(0.22,1,0.36,1) 155ms both;"/><rect x="602" y="50" width="174" height="5" rx="1.5" fill="#FF3035"
+        style="transform-origin:602px 52.5px; animation: growX 780ms cubic-bezier(0.22,1,0.36,1) 210ms both;"/><rect x="780" y="50" width="75" height="5" rx="1.5" fill="#5E5A54"
+        style="transform-origin:780px 52.5px; animation: growX 780ms cubic-bezier(0.22,1,0.36,1) 265ms both;"/><rect x="859" y="50" width="4" height="5" rx="1.5" fill="#7A8C99"
+        style="transform-origin:859px 52.5px; animation: growX 780ms cubic-bezier(0.22,1,0.36,1) 320ms both;"/>
     </g>
     
         <g class="in" style="animation-delay:320ms">
-          <rect x="24" y="76" width="6" height="6" rx="1" fill="#D8CFC2"/>
-          <text x="36" y="82" class="sans" font-size="11.5" fill="#F8F5F0">HTML</text>
-          <text x="71.2" y="82" class="mono" font-size="10.5" fill="#6E6B66">35.1%</text>
+          <rect x="24" y="76" width="6" height="6" rx="1" fill="#9E978D"/>
+          <text x="36" y="82" class="sans" font-size="11.5" fill="#F8F5F0">JavaScript</text>
+          <text x="112" y="82" class="mono" font-size="10.5" fill="#6E6B66">42.0%</text>
         </g>
       
         <g class="in" style="animation-delay:365ms">
-          <rect x="190" y="76" width="6" height="6" rx="1" fill="#9E978D"/>
-          <text x="202" y="82" class="sans" font-size="11.5" fill="#F8F5F0">JavaScript</text>
-          <text x="278" y="82" class="mono" font-size="10.5" fill="#6E6B66">35.1%</text>
+          <rect x="190" y="76" width="6" height="6" rx="1" fill="#D8CFC2"/>
+          <text x="202" y="82" class="sans" font-size="11.5" fill="#F8F5F0">HTML</text>
+          <text x="237.2" y="82" class="mono" font-size="10.5" fill="#6E6B66">27.0%</text>
         </g>
       
         <g class="in" style="animation-delay:410ms">
           <rect x="356" y="76" width="6" height="6" rx="1" fill="#FF3035"/>
           <text x="368" y="82" class="sans" font-size="11.5" fill="#F8F5F0">TypeScript</text>
-          <text x="444" y="82" class="mono" font-size="10.5" fill="#6E6B66">13.5%</text>
+          <text x="444" y="82" class="mono" font-size="10.5" fill="#6E6B66">21.1%</text>
         </g>
       
         <g class="in" style="animation-delay:455ms">
           <rect x="522" y="76" width="6" height="6" rx="1" fill="#5E5A54"/>
           <text x="534" y="82" class="sans" font-size="11.5" fill="#F8F5F0">CSS</text>
-          <text x="562.4" y="82" class="mono" font-size="10.5" fill="#6E6B66">13.5%</text>
+          <text x="562.4" y="82" class="mono" font-size="10.5" fill="#6E6B66">9.2%</text>
         </g>
       
         <g class="in" style="animation-delay:500ms">
           <rect x="688" y="76" width="6" height="6" rx="1" fill="#7A8C99"/>
           <text x="700" y="82" class="sans" font-size="11.5" fill="#F8F5F0">Python</text>
-          <text x="748.8" y="82" class="mono" font-size="10.5" fill="#6E6B66">2.7%</text>
+          <text x="748.8" y="82" class="mono" font-size="10.5" fill="#6E6B66">0.7%</text>
         </g>
       
   

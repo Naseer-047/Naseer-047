@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="114" viewBox="0 0 880 114" role="img" aria-labelledby="t d">
   <title id="t">Overview — Verified public metrics for Naseer-047</title>
-  <desc id="d">44 public repositories, 212 stars, 1,422 annual contributions, 36 external merged pull requests.</desc>
+  <desc id="d">44 public repositories, 212 stars, 1,352 annual commits, 36 external merged pull requests.</desc>
   
   <style>
     
@@ -89,8 +89,8 @@
       
         <line x1="440" y1="34" x2="440" y2="90" stroke="#242321" stroke-width="1"/>
         <g class="reveal" style="animation-delay:210ms">
-          <text x="462" y="66" class="sans" font-size="30" font-weight="400" letter-spacing="-0.03em" fill="#F8F5F0">1,422</text>
-          <text x="462" y="89" class="kicker" font-size="9.2">ANNUAL CONTRIBUTIONS</text>
+          <text x="462" y="66" class="sans" font-size="30" font-weight="400" letter-spacing="-0.03em" fill="#F8F5F0">1,352</text>
+          <text x="462" y="89" class="kicker" font-size="9.2">ANNUAL COMMITS</text>
         </g>
       
         <line x1="648" y1="34" x2="648" y2="90" stroke="#242321" stroke-width="1"/>
