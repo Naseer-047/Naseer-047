@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "syncedAt": "2026-12-19T11:30:09.246Z",
+  "syncedAt": "2026-12-20T11:39:13.574Z",
   "sourceRepository": "Naseer-047/Naseer-047",
   "profile": {
     "username": "Naseer-047",
@@ -105,7 +105,7 @@
   },
   "featuredPR": {
     "repo": "svgdotjs/svg.js",
-    "repoStars": 12005,
+    "repoStars": 12008,
     "number": 1345,
     "title": "Fixed timeout cancellation after queue requeue",
     "state": "closed",
@@ -176,12 +176,11 @@
     "externalPrsCount": 36,
     "externalMergedCount": 36,
     "totalContributionsLastYear": 1449,
-    "activeDaysLastYear": 68,
-    "activeRatioPct": 18.3,
+    "activeDaysLastYear": 67,
+    "activeRatioPct": 18.4,
     "longestStreak": 7,
     "currentStreak": 0,
     "weeklySparkline": [
-      0,
       0,
       15,
       42,
@@ -196,7 +195,8 @@
       0,
       0,
       0,
-      29
+      29,
+      0
     ]
   },
   "calendar": {
@@ -204,13 +204,12 @@
     "totalContributions": 1449,
     "totalCommitContributions": 1374,
     "totalPullRequestContributions": 36,
-    "totalDays": 371,
-    "activeDays": 68,
-    "activeRatioPct": 18.3,
+    "totalDays": 365,
+    "activeDays": 67,
+    "activeRatioPct": 18.4,
     "longestStreak": 7,
     "currentStreak": 0,
     "weeklySparkline": [
-      0,
       0,
       15,
       42,
@@ -225,44 +224,10 @@
       0,
       0,
       0,
-      29
+      29,
+      0
     ],
     "days": [
-      {
-        "date": "2025-12-14",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-15",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-16",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-17",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-18",
-        "count": 3,
-        "level": 1
-      },
-      {
-        "date": "2025-12-19",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-20",
-        "count": 0,
-        "level": 0
-      },
       {
         "date": "2025-12-21",
         "count": 0,
@@ -2082,6 +2047,11 @@
         "date": "2026-12-19",
         "count": 0,
         "level": 0
+      },
+      {
+        "date": "2026-12-20",
+        "count": 0,
+        "level": 0
       }
     ]
   },
@@ -2273,7 +2243,7 @@
     {
       "id": "sustained-activity",
       "title": "Sustained Public Activity",
-      "evidence": "1,449 contributions across 68 active days (7d peak streak)",
+      "evidence": "1,449 contributions across 67 active days (7d peak streak)",
       "category": "consistency",
       "verified": true
     }
