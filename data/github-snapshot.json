@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "syncedAt": "2026-12-26T12:27:27.621Z",
+  "syncedAt": "2026-12-27T12:41:25.156Z",
   "sourceRepository": "Naseer-047/Naseer-047",
   "profile": {
     "username": "Naseer-047",
@@ -177,11 +177,10 @@
     "externalMergedCount": 36,
     "totalContributionsLastYear": 1446,
     "activeDaysLastYear": 67,
-    "activeRatioPct": 18.1,
+    "activeRatioPct": 18.4,
     "longestStreak": 7,
     "currentStreak": 0,
     "weeklySparkline": [
-      0,
       15,
       42,
       2,
@@ -196,6 +195,7 @@
       0,
       0,
       29,
+      0,
       0
     ]
   },
@@ -204,13 +204,12 @@
     "totalContributions": 1446,
     "totalCommitContributions": 1372,
     "totalPullRequestContributions": 36,
-    "totalDays": 371,
+    "totalDays": 365,
     "activeDays": 67,
-    "activeRatioPct": 18.1,
+    "activeRatioPct": 18.4,
     "longestStreak": 7,
     "currentStreak": 0,
     "weeklySparkline": [
-      0,
       15,
       42,
       2,
@@ -225,44 +224,10 @@
       0,
       0,
       29,
+      0,
       0
     ],
     "days": [
-      {
-        "date": "2025-12-21",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-22",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-23",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-24",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-25",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-26",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-27",
-        "count": 0,
-        "level": 0
-      },
       {
         "date": "2025-12-28",
         "count": 0,
@@ -2080,6 +2045,11 @@
       },
       {
         "date": "2026-12-26",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-27",
         "count": 0,
         "level": 0
       }
